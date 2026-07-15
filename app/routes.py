@@ -1,10 +1,16 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, render_template, request
 from sqlalchemy import text
 
 from app import db
 from app.models import Task
 
 bp = Blueprint("api", __name__)
+
+
+@bp.get("/")
+def index():
+    """Serve the simple web UI that talks to the JSON API below."""
+    return render_template("index.html")
 
 
 @bp.get("/health")
