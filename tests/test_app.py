@@ -60,7 +60,7 @@ def test_update_task(client):
 
     update_resp = client.put(f"/tasks/{task_id}", json={"completed": True})
     assert update_resp.status_code == 200
-    assert update_resp.get_json()["completed"] is False
+    assert update_resp.get_json()["completed"] is True
 
 
 def test_delete_task(client):
